@@ -1,18 +1,11 @@
 from swarm_kit import Swarm, Agent
-from util_tools.files import read_dirs, create_file
+from util_agents.CodeAssistant import code_summarizer
 
 # currently testing and getting used to the tool to later integrate into the backend architecture orchestrated to handle harnessing the agent with full control
 
-file_traveler = Agent( 
-    name='FileAgent',
-    instructions='move up 1 level in the current working directory (./python/agent) and create a .md file containing an arranged list of all the files(excluding the ones in the .venv directory and all __pycache__ folders that appear along the way just show how many files they contain and how frequently they appeared during your file traversal), their paths and the name of their working directory in the outlined directory name. Keep your reasoning compact and summarized to manage tokens',
-    tools=[read_dirs, create_file],
-    model='groq/qwen/qwen3.8-27b'
-)
 
-# hmm
 
-swarm = Swarm(agents=[file_traveler])
+swarm = Swarm(agents=[code_summarizer])
 
-result = swarm.execute('FileAgent', 'name the resulting file "la_files"')
+result = swarm.execute('CodeSummarizer', 'Inspect only DB and server code (use read_or_list_path with max_chars=4000, recursive=False first). Summarize expected runtime flow and how DB connects/persists in <=8 bullets (~180 words max) so anyone can grasp the project quickly. Skip code dumps and raw errors.')
 print(result.final_output)
